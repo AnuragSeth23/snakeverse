@@ -98,3 +98,8 @@ The site is on GitHub Pages: repository `AnuragSeth23/snakeverse`, branch `main`
 **Update the website:** open the repository, go into the right folder (for example `js`), choose *Add file > Upload files*, drop the changed file, and press *Commit changes*. The site refreshes in a minute or two. If you add a new file, also add its name to `FILES` in `sw.js`.
 
 **Custom domain:** buy a domain, then open *Settings > Pages > Custom domain* in the repository and follow the DNS steps shown there. Then replace `https://anuragseth23.github.io/snakeverse/` with your address in `index.html`, `robots.txt` and `sitemap.xml`. Saved progress belongs to one address, so players start fresh on a new domain.
+
+## Android app
+
+`SnakeVerse.apk` sits next to `index.html` in the repository. It has the whole game inside, so it works without internet. The website's *Android app* link downloads it. To publish a new version, upload the new file with the same name.
+A new app version needs a new build signed with the same key file. Keep `snakeverse-key.jks` and its password private, and never upload them here.
