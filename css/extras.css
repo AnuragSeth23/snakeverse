@@ -39,8 +39,9 @@ button:disabled { cursor: default; }
 
 #topbar .chip.still, #topbar .chip[data-do=gift], #topbar .chip[data-arg=missions] { flex: none; }
 
-/* The Android app is always full screen and already installed. */
-[data-app] [data-do=fullscreen] { display: none; }
+/* The Android app is always full screen; game portals have their own full-screen button. */
+[data-app] [data-do=fullscreen], [data-portal] [data-do=fullscreen] { display: none; }
+[data-portal] body { user-select: none; -webkit-user-select: none; }
 a.btn { text-decoration: none; }
 
 /* ---- Footer ---- */
