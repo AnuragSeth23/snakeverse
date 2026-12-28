@@ -50,6 +50,13 @@
   .hud-buttons { gap: 6px; }
   .round { width: 44px; height: 44px; }
   .result b { font-size: 88px; }
+  .chips { gap: 6px; }
+  .pill { padding: 0 10px; }
+  .hp { width: 34px; }
+  .pill { font-size: 14px; }
+  .pill.boss > .icon { display: none; }
+  #coach { padding-left: 16px; gap: 10px; }
+  #coach button { flex: none; }
   .deck { gap: 8px; justify-content: space-between; }
   .deck:has(.dpad[hidden]) { justify-content: center; }
   .deck:not(:has(.dpad[hidden])) .powers { flex-direction: column; gap: 7px; }
