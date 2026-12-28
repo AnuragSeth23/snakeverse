@@ -45,7 +45,10 @@ const Screens = (() => {
     </div>`;
   }
 
-  const footer = () => `<p>© 2026 SnakeVerse <span aria-hidden="true">|</span> ${t('Developed by {name}', { name: '<strong>Anurag Seth</strong>' })}</p><nav><button data-do="go" data-arg="about">${t('About')}</button><a href="privacy.html">${t('Privacy Policy')}</a></nav>`;
+  // The Android app, stored next to index.html on the website.
+  const APK = 'SnakeVerse.apk';
+
+  const footer = () => `<p>© 2026 SnakeVerse <span aria-hidden="true">|</span> ${t('Developed by {name}', { name: '<strong>Anurag Seth</strong>' })}</p><nav>${PWA.installed() || PWA.iPhone() ? '' : `<a href="${APK}" download>${t('Android app')}</a>`}<button data-do="go" data-arg="about">${t('About')}</button><a href="privacy.html">${t('Privacy Policy')}</a></nav>`;
 
   function unlockText(item) {
     if (item.unlock.achievement) { const a = Achievements.list.find((x) => x.id === item.unlock.achievement); return `${icon('lock')}${t('Unlock with: {name}', { name: t(a.name) })}`; }
@@ -220,7 +223,7 @@ const Screens = (() => {
       <p>${t('Made with HTML, CSS and JavaScript on a canvas. No libraries. The pictures and sounds are drawn and played by code.')}</p>
       <p>${t('Your progress stays in this browser. Clearing browser data removes it.')}</p>${button(t('Full screen'), 'fullscreen', '', '', 'expand')}</section>
       <section class="panel"><h2>${t('App information')}</h2><dl>${[['Version', '2.0'], ['Release year', '2026'], ['Game Modes', Modes.list.length], ['Snakes', Skins.list.length], ['Themes', Themes.list.length], ['Languages', 'English, हिन्दी, Español']].map(([k, v]) => `<div><dt>${t(k)}</dt><dd>${v}</dd></div>`).join('')}</dl></section>
-      <section class="panel"><h2>${t('Install the app')}</h2><p>${PWA.installed() ? t('SnakeVerse is installed on this device.') : PWA.iPhone() ? t('In Safari, tap Share, then Add to Home Screen.') : t('Adds an icon to your device and works without internet.')}</p>${PWA.installed() || PWA.iPhone() ? '' : button(t('Install'), 'install', '', 'main', 'download')}</section>
+      <section class="panel"><h2>${t('Install the app')}</h2><p>${PWA.installed() ? t('SnakeVerse is installed on this device.') : PWA.iPhone() ? t('In Safari, tap Share, then Add to Home Screen.') : t('Adds an icon to your device and works without internet.')}</p>${PWA.installed() || PWA.iPhone() ? '' : `<div class="actions"><a class="btn main" href="${APK}" download>${icon('phone')}<span>${t('Download Android app')}</span></a>${button(t('Install'), 'install', '', '', 'download')}</div>`}</section>
       <section class="panel"><h2>${t('Contact')}</h2><p>${t('Developer')}: Anurag Seth</p>${contacts.length ? contacts.map(([label, url]) => `<a class="btn" href="${safe(url)}" rel="noopener" target="_blank">${icon('mail')}<span>${safe(label)}</span></a>`).join('') : `<p class="note">${t('Contact links will be added here.')}</p>`}<a class="link" href="privacy.html">${t('Privacy Policy')}</a></section></div>`);
   }
 
