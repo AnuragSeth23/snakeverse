@@ -137,6 +137,8 @@ Languages|भाषाएँ|Idiomas
 Install the app|ऐप इंस्टॉल करें|Instalar la app
 In Safari, tap Share, then Add to Home Screen.|Safari में Share दबाएँ, फिर Add to Home Screen।|En Safari, toca Compartir y luego Añadir a pantalla de inicio.
 Adds an icon to your device and works without internet.|डिवाइस पर आइकन जुड़ेगा और बिना इंटरनेट भी चलेगा।|Añade un icono a tu dispositivo y funciona sin internet.
+Android app|Android ऐप|App para Android
+Download Android app|Android ऐप डाउनलोड करें|Descargar app Android
 Install|इंस्टॉल करें|Instalar
 Contact|संपर्क|Contacto
 Developer|डेवलपर|Desarrollador

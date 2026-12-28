@@ -511,6 +511,15 @@
     Screens.paintPreviews(now / 1000);
   })(performance.now());
 
-  // Handy for testing from the browser console.
-  window.SnakeVerse = { game, go, play };
+  // The Android back button calls this. False means "nothing to go back to": the app closes.
+  function back() {
+    if (document.getElementById('splash')) return false;
+    if (dialog.open) { const fn = dialog.onCancel; closeDialog(); if (fn) fn(); return true; }
+    if (playing()) { if (inRun()) pause(); return true; }
+    if (screen !== 'home') { go('home'); return true; }
+    return false;
+  }
+
+  // Used by the Android app, and handy for testing from the browser console.
+  window.SnakeVerse = { game, go, play, back };
 })();
