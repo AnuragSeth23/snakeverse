@@ -1,0 +1,64 @@
+/* game.css: the board, the numbers above it, and the direction buttons. */
+#play { flex: none; min-height: 0; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 10px; height: 100dvh; width: 100%; max-width: 1240px; margin: 0 auto; padding: max(12px, env(safe-area-inset-top)) 16px max(12px, env(safe-area-inset-bottom)); user-select: none; -webkit-user-select: none; }
+.hud { display: flex; align-items: center; gap: 12px; }
+.hud-main { flex: 1; display: flex; gap: 30px; background: var(--panel); border-radius: 20px; padding: 8px 22px; }
+.stat { position: relative; display: flex; align-items: center; gap: 10px; }
+.stat span { font-size: 15px; color: var(--soft); }
+.stat b { font: 400 38px/1 var(--pixel); font-variant-numeric: tabular-nums; display: inline-block; }
+.stat i { display: inline-flex; gap: 3px; align-self: center; }
+.stat s { width: 8px; height: 14px; border-radius: 2px; background: var(--line); }
+.stat s.on { background: var(--accent); }
+.hud-buttons { display: flex; gap: 10px; }
+.no-score .score { display: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; min-height: 32px; }
+.pill { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 13px; border-radius: 16px; background: var(--panel); font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.pill .icon { font-size: 13px; }
+.pill.hot { background: var(--accent); color: var(--on-accent); }
+.pill.alarm { background: var(--bad); color: #15172b; animation: blink .5s steps(2) infinite; }
+
+.stage { position: relative; min-height: 0; overflow: hidden; display: grid; place-items: center; touch-action: none; }
+#board { display: block; }
+#count { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+#count b { font: 400 clamp(130px, 26vw, 230px)/1 var(--pixel); color: #fff; -webkit-text-stroke: 14px #15172b; paint-order: stroke fill; animation: count .55s ease-out; }
+#banner { position: absolute; top: 14%; left: 50%; translate: -50% 0; display: grid; justify-items: center; padding: 10px 26px; border-radius: 22px; background: var(--accent); color: var(--on-accent); opacity: 0; pointer-events: none; text-align: center; width: max-content; max-width: 90%; }
+#banner b { font: 400 42px/1 var(--pixel); }
+#coach { position: absolute; bottom: 12px; left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 14px; width: max-content; max-width: 94%; padding: 8px 8px 8px 20px; border-radius: 20px; background: var(--ink); color: var(--sky-bottom); font-weight: 500; }
+:root[data-mode=light] #coach { color: #fff; }
+#coach button { min-height: 44px; padding: 0 16px; border-radius: 14px; background: color-mix(in srgb, currentColor 16%, transparent); font-weight: 600; }
+
+/* Wide screens: numbers, power-ups and buttons share one row. */
+@media (min-width: 901px) {
+  #play { grid-template: auto minmax(0, 1fr) auto / auto minmax(0, 1fr) auto; }
+  .hud { display: contents; }
+  .chips { grid-area: 1 / 2; align-items: center; }
+  .hud-buttons { grid-area: 1 / 3; }
+  .stage, .dpad { grid-column: 1 / -1; }
+}
+/* While playing, notices stay small and off the board where possible. */
+[data-screen=play] #toasts { left: auto; right: max(14px, calc(50vw - 604px)); translate: none; top: 82px; width: 236px; }
+[data-screen=play] .toast { padding: 8px 14px; gap: 10px; font-size: 15px; border-radius: 16px; }
+[data-screen=play] .toast:not(:last-child) { display: none; }
+
+/* A cross of phone keys */
+.dpad { justify-self: center; display: grid; grid-template-columns: repeat(3, 78px); grid-template-rows: repeat(2, 60px); gap: 8px; touch-action: none; }
+.dpad button { border-radius: 24px / 28px; display: grid; place-items: center; font-size: 22px; touch-action: none; }
+.dpad button:active { background: var(--accent); color: var(--on-accent); transform: translateY(4px); box-shadow: none; }
+[data-dir=up] { grid-area: 1 / 2; } [data-dir=left] { grid-area: 2 / 1; } [data-dir=down] { grid-area: 2 / 2; } [data-dir=right] { grid-area: 2 / 3; }
+[data-dir=up] .icon { rotate: 90deg; } [data-dir=down] .icon { rotate: -90deg; } [data-dir=right] .icon { rotate: 180deg; }
+
+/* ---- Game over ---- */
+.result { position: relative; display: grid; justify-items: center; padding: 10px 16px 16px; border-radius: 22px; background: var(--accent); color: var(--on-accent); }
+.result canvas { width: 100%; height: 74px; }
+.result b { font: 400 110px/.8 var(--pixel); }
+.result em { display: flex; align-items: center; gap: 8px; font-style: normal; font-weight: 600; }
+.result small { color: inherit; }
+.four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.four > div { display: grid; justify-content: center; justify-items: center; border: 0; padding: 0; gap: 0; }
+.four dd { text-align: center; font: 400 32px/1 var(--pixel); }
+.four dt { font-size: 14px; }
+.earned { display: flex; justify-content: center; align-items: center; gap: 6px; }
+.earned span:last-child:not(.coins) { margin-left: 14px; color: var(--soft); }
+.over .tip { min-height: 0; }
+
+@keyframes blink { 50% { opacity: .55; } }
+@keyframes count { from { transform: scale(1.8); opacity: 0; } }

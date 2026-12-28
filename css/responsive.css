@@ -1,0 +1,93 @@
+/* responsive.css: changes for tablets, phones, short screens and calm motion. */
+@media (max-width: 900px) {
+  .home { grid-template-columns: minmax(0, 1fr); gap: 20px; max-width: 620px; padding-top: 4px; }
+  .handset { text-align: center; }
+  .tagline { margin-bottom: 12px; font-size: 16px; }
+  .lcd { height: clamp(190px, 30vh, 320px); }
+  .masonry { columns: 1; }
+  /* One line of chips, so the board never changes size during a game. */
+  .chips { flex-wrap: nowrap; overflow: hidden; }
+  .pill { flex: none; }
+  .chips .pill:first-child:nth-last-child(n+4) { display: none; }
+  .columns, .modes { grid-template-columns: minmax(0, 1fr); }
+  .figures { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 14px; }
+}
+@media (max-width: 600px) {
+  #topbar { padding-inline: 14px; gap: 6px; }
+  .chip { padding: 0 12px; }
+  .chip .wide { display: none; }
+  .home, .page { padding-inline: 14px; }
+  .home { gap: 14px; }
+  .logo { font-size: clamp(60px, 21vw, 100px); }
+  .lcd { height: 27vh; min-height: 170px; border-width: 9px; }
+  .navi { min-height: 72px; padding: 8px 18px; gap: 11px; }
+  .navi b { font-size: 34px; }
+  .controls { gap: 14px; }
+  .keypad { gap: 10px; }
+  .key { min-height: 78px; font-size: 14px; }
+  .snakes, .themes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .card canvas { height: 78px; }
+  .themes .card canvas { height: 104px; }
+  .panel { padding: 16px; }
+  .row { gap: 12px; padding: 12px; }
+  .hide { display: none; }
+  .only { display: block !important; }
+  .foods { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bar { grid-template-columns: 30px 96px minmax(0, 1fr) 34px; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; margin-inline: -14px; padding: 4px 14px; }
+  .tabs button { flex: none; }
+  dialog { padding: 20px 16px; border-radius: 26px; }
+  dialog h2 { font-size: 40px; }
+  .week { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  #play { padding-inline: 10px; gap: 7px; }
+  .hud { gap: 7px; }
+  .hud-main { gap: 4px; justify-content: space-between; padding: 6px 12px; border-radius: 16px; }
+  .stat { display: grid; gap: 0; justify-items: center; }
+  .stat span { font-size: 13px; }
+  .stat b { font-size: 30px; }
+  .stat i { display: none; }
+  .hud-buttons { gap: 6px; }
+  .round { width: 44px; height: 44px; }
+  .result b { font-size: 88px; }
+  .deck { gap: 8px; justify-content: space-between; }
+  .deck:has(.dpad[hidden]) { justify-content: center; }
+  .deck:not(:has(.dpad[hidden])) .powers { flex-direction: column; gap: 7px; }
+  .power { width: 52px; height: 40px; }
+  .dpad { grid-template-columns: repeat(3, 70px); }
+  .big-pad .dpad { grid-template-columns: repeat(3, 78px); }
+  .bar-row { display: grid; gap: 10px; }
+  .level-card { gap: 14px; }
+  .level { width: 88px; }
+  .ladder canvas { width: 92px; }
+  #footer { justify-content: center; text-align: center; padding-inline: 14px; }
+  [data-screen=play] #toasts { top: 74px; right: 10px; }
+}
+/* Very narrow phones */
+@media (max-width: 350px) {
+  .dpad, .big-pad .dpad { grid-template-columns: repeat(3, 58px); }
+  .power { width: 44px; }
+  #topbar .chip { padding: 0 9px; }
+}
+/* Phones held sideways: buttons move beside the board. */
+@media (max-height: 520px) and (orientation: landscape) {
+  #play { grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr) auto; max-width: none; gap: 5px 12px; padding-block: 6px; }
+  .hud { grid-area: 1 / 1 / 2 / 3; }
+  .hud-main { padding-block: 3px; }
+  .chips { grid-area: 2 / 1; flex-wrap: nowrap; overflow: hidden; }
+  .stage { grid-area: 3 / 1; }
+  .deck { grid-area: 2 / 2 / 4 / 3; align-self: center; display: grid; justify-items: center; gap: 8px; }
+  .deck .powers { flex-direction: row; gap: 7px; }
+  .power { width: 48px; height: 40px; }
+  .dpad, .big-pad .dpad, .duo .dpad { grid-template-columns: repeat(3, 58px); grid-template-rows: repeat(2, 54px); }
+  #play.duo { grid-template: auto auto minmax(0, 1fr) / auto minmax(0, 1fr) auto; }
+  .duo .hud { grid-area: 1 / 1 / 2 / 4; }
+  .duo .chips, .duo .stage { grid-column: 2; }
+  .duo .deck { grid-column: 1; }
+  .duo #dpad2 { grid-area: 2 / 3 / 4 / 4; align-self: center; }
+}
+/* "Animations off" in Settings, or the device asks for less motion. */
+.still *, .still *::before, .still *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.still #banner.show { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { #banner.show { opacity: 1; } }
