@@ -39,6 +39,10 @@ button:disabled { cursor: default; }
 
 #topbar .chip.still, #topbar .chip[data-do=gift], #topbar .chip[data-arg=missions] { flex: none; }
 
+/* The Android app is always full screen and already installed. */
+[data-app] [data-do=fullscreen] { display: none; }
+a.btn { text-decoration: none; }
+
 /* ---- Footer ---- */
 #footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 20px; width: 100%; max-width: 1160px; margin: 0 auto; padding: 6px 20px max(14px, env(safe-area-inset-bottom)); font-size: 14px; color: var(--soft); }
 #footer strong { color: var(--ink); font-weight: 600; }
