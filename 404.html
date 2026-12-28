@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Page not found – SnakeVerse</title>
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#26346f">
+  <!-- This page can appear at any address, so its style is inside it. -->
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; color: #f5f7ff; background: linear-gradient(#26346f, #141c40) fixed; font: 17px/1.65 "Rubik", system-ui, sans-serif; }
+    main { flex: 1; width: 100%; max-width: 720px; margin: 0 auto; padding: max(34px, env(safe-area-inset-top)) 20px 40px; }
+    h1, h2 { font-family: "Jersey 10", system-ui, sans-serif; font-weight: 400; line-height: 1; }
+    h1 { font-size: clamp(50px, 12vw, 84px); margin: 0 0 12px; color: #c3d94e; }
+    h2 { font-size: 34px; margin: 34px 0 8px; }
+    p, ul { margin: 0 0 14px; }
+    a { color: #c3d94e; }
+    .btn { display: inline-flex; align-items: center; min-height: 52px; margin-top: 18px; padding: 0 28px; border-radius: 18px; background: #c3d94e; color: #15172b; font-weight: 600; text-decoration: none; box-shadow: 0 4px 0 #0c1230; }
+    .btn:active { box-shadow: none; }
+    :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    footer { padding: 18px 20px max(18px, env(safe-area-inset-bottom)); text-align: center; font-size: 14px; color: #c5cdf0; }
+    .lost { display: grid; place-content: center; justify-items: center; text-align: center; }
+    .lost svg { width: min(420px, 84vw); height: auto; }
+  </style>
+</head>
+<body>
+  <main class="lost">
+    <svg viewBox="0 0 420 150" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M20 95V40M20 95H75M58 40V125M135 40H165Q180 40 180 55V110Q180 125 165 125H135Q120 125 120 110V55Q120 40 135 40M240 40V95H295M278 40V125Q278 135 290 135H340Q352 135 352 122V88" stroke="#1f5a27" stroke-width="28"/>
+      <path d="M20 95V40M20 95H75M58 40V125M135 40H165Q180 40 180 55V110Q180 125 165 125H135Q120 125 120 110V55Q120 40 135 40M240 40V95H295M278 40V125Q278 135 290 135H340Q352 135 352 122V88" stroke="#55b94d" stroke-width="20"/>
+      <circle cx="352" cy="76" r="20" fill="#55b94d" stroke="#1f5a27" stroke-width="4"/><circle cx="344" cy="70" r="5" fill="#fff"/><circle cx="360" cy="70" r="5" fill="#fff"/><circle cx="344" cy="69" r="2.500" fill="#111"/><circle cx="360" cy="69" r="2.500" fill="#111"/>
+      <path d="M352 56V44M352 44l-5-7M352 44l5-7" stroke="#e8304f" stroke-width="3"/><circle cx="352" cy="14" r="10" fill="#ef3b3b"/>
+    </svg>
+    <h1>Lost snake</h1>
+    <p>This page does not exist. The game is one tap away.</p>
+    <a class="btn" id="home" href="/">Play SnakeVerse</a>
+  </main>
+  <footer>© 2026 SnakeVerse | Developed by Anurag Seth</footer>
+  <script>
+    // On github.io the game lives in a folder: /snakeverse/ instead of /
+    if (location.hostname.endsWith('.github.io')) document.getElementById('home').href = '/' + location.pathname.split('/')[1] + '/';
+  </script>
+</body>
+</html>
